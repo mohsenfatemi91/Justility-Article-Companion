@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Justility Report — Longform Visual Story</title>
+<style>
+:root{
+  --bg:#f5f2eb;
+  --paper:#fbfaf6;
+  --paper-2:#f2efe8;
+  --ink:#132537;
+  --ink-2:#25445c;
+  --muted:#617386;
+  --line:#ddd6c8;
+  --teal:#1f8a7d;
+  --blue:#1f4b73;
+  --gold:#bb8a30;
+  --red:#b85c4d;
+  --shadow:0 18px 50px rgba(15, 34, 51, .10);
+  --radius:28px;
+  --measure:72ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(31,138,125,.11), transparent 22%),
+    radial-gradient(circle at 90% 8%, rgba(31,75,115,.09), transparent 25%),
+    linear-gradient(180deg, #fcfbf8 0%, var(--bg) 45%, #f1ede4 100%);
+}
+a{text-decoration:none;color:inherit}
+img,svg{display:block;max-width:100%}
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--blue));width:0;z-index:90;box-shadow:0 4px 18px rgba(31,138,125,.25)}
+.topbar{
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(16px) saturate(120%);
+  background:rgba(251,250,246,.82);
+  border-bottom:1px solid rgba(221,214,200,.9);
+}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+.brand:before{content:"";width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 0 0 6px rgba(31,138,125,.12)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{padding:8px 12px;border-radius:999px;font-size:12px;letter-spacing:.05em;color:var(--muted);border:1px solid transparent;transition:.25s}
+.nav a:hover,.nav a.active{background:rgba(255,255,255,.7);border-color:#e1dbcf;color:var(--blue)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px 120px}
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:28px;
+  align-items:end;
+  padding:44px 0 30px;
+}
+.hero-copy{padding:22px 0 28px}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(54px,7vw,102px);line-height:.93;letter-spacing:-.05em;margin:0 0 18px;max-width:11ch}
+.hero p{font-size:20px;line-height:1.85;color:#38556e;max-width:var(--measure);margin:0 0 16px}
+.summary-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.metric{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(250,252,253,.9));border:1px solid rgba(221,214,200,.94);border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.metric .label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:800}
+.metric .value{font-size:38px;line-height:1;margin-top:10px;font-weight:850}
+.metric .text{margin-top:10px;font-size:13px;line-height:1.66;color:#4b647b}
+.hero-side{display:grid;gap:18px;align-self:center}
+.card,.pull,.figure-card,.story-card,.immersive{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(249,251,252,.95));border:1px solid rgba(221,214,200,.94);border-radius:30px;box-shadow:var(--shadow)}
+.card:before,.pull:before,.figure-card:before,.story-card:before,.immersive:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),rgba(31,138,125,.18),rgba(31,75,115,.24))}
+.card{padding:28px}
+.card .eyebrow,.figure-card .eyebrow,.story-card .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.card h2{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:12px 0}
+.card p{font-size:16px;line-height:1.8;color:#3f5f77;margin:0}
+.pull{padding:30px}
+.pull p{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.42;margin:0;color:#18344d}
+.pull small{display:block;margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.full-bleed{margin:46px calc(50% - 50vw) 48px;padding:0 20px}
+.band{
+  max-width:1360px;margin:0 auto;border-radius:34px;padding:36px 32px;
+  background:linear-gradient(135deg, rgba(19,37,55,.98), rgba(31,75,115,.94) 55%, rgba(31,138,125,.86));
+  color:#f8fbfd; box-shadow:0 24px 70px rgba(19,37,55,.18); position:relative; overflow:hidden;
+}
+.band:after{content:"";position:absolute;inset:auto -120px -120px auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle, rgba(255,255,255,.13), transparent 62%)}
+.band-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:end}
+.band .label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#caedf0}
+.band .big{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4.5vw,72px);line-height:.98;letter-spacing:-.04em;margin-top:8px}
+.band .small{font-size:18px;line-height:1.8;color:#e4f0f4;max-width:56ch}
+.story{display:grid;gap:54px}
+.chapter{scroll-margin-top:84px}
+.chapter-head{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:start;margin-bottom:20px}
+.chapter-no{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:800;padding-top:8px}
+.chapter h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,3.7vw,58px);line-height:1;letter-spacing:-.04em;margin:0 0 10px}
+.chapter .lede{font-size:19px;line-height:1.9;color:#3d5a72;max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.grid.flip{grid-template-columns:1.05fr .95fr}
+.story-card{padding:26px}
+.story-card h3,.figure-card h3{margin:0 0 12px;font-size:22px;line-height:1.2;color:var(--ink)}
+.story-card p,.story-card li,.figure-card p{font-size:16px;line-height:1.82;color:#405f77}
+.story-card ul{margin:8px 0 0;padding-left:20px}
+.annotation{margin-top:16px;padding:14px 16px;border-left:3px solid var(--gold);background:#f7f1e5;border-radius:14px;color:#5c4a20;font-size:14px;line-height:1.7}
+.big-quote{margin-top:18px;padding-top:20px;border-top:1px solid #e6e0d4;font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.52;color:#1f3c56}
+.figure-card{padding:20px}
+.figure-card h3{padding:4px 4px 0}
+.figure-card .caption{padding:10px 4px 2px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.figure-caption-strong{margin-top:10px;padding:12px 14px;background:#f4f8fa;border-radius:14px;font-size:13px;line-height:1.68;color:#436179}
+.columns-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.tile{background:#fffdf8;border:1px solid #e5dfd4;border-radius:20px;padding:16px}
+.tile .eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.tile .number{font-size:30px;font-weight:850;margin-top:10px}
+.tile p{margin:10px 0 0;font-size:13px;line-height:1.65;color:#4c667e}
+.domain-switch,.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.domain-btn,.tab{background:#fffdf8;border:1px solid #e3ddd1;border-radius:999px;padding:10px 14px;color:var(--muted);font-size:13px;cursor:pointer;transition:.25s}
+.domain-btn.active,.tab.active,.domain-btn:hover,.tab:hover{background:#f5fbfc;border-color:#d0dbe1;color:var(--blue)}
+.domain-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px}
+.domain-stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.small-card{background:#fffdf8;border:1px solid #e6e1d5;border-radius:18px;padding:14px}
+.small-card .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.small-card .v{font-size:24px;font-weight:850;margin-top:8px}
+.small-card .s{font-size:12px;line-height:1.55;color:#577088;margin-top:8px}
+.bar-row{margin:0 0 18px}
+.bar-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:13px;color:#345268;font-weight:700}
+.track{height:16px;border-radius:999px;background:linear-gradient(180deg,#ece8de,#e7edf1);overflow:hidden;position:relative}
+.track:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(187,138,48,.75)}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#74beb4)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:18px}
+.flow:before{content:"";position:absolute;left:7%;right:7%;top:54px;height:2px;border-radius:999px;background:linear-gradient(90deg,rgba(191,212,221,.2),rgba(191,212,221,.9),rgba(191,212,221,.2));z-index:0}
+.step{position:relative;z-index:1;min-height:216px;padding:22px 18px 18px;border-radius:28px;border:1px solid #e5e0d6;background:linear-gradient(180deg,#fffdf8 0%,#f7fbfc 100%);display:flex;flex-direction:column;justify-content:flex-start;text-align:left;box-shadow:0 18px 34px rgba(20,38,58,.06);overflow:hidden}
+.step:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--teal),#7fcabf)}
+.step .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e8f5f3;color:var(--teal);font-size:15px;font-weight:900;letter-spacing:0;text-transform:none;box-shadow:inset 0 0 0 1px rgba(44,151,143,.14);margin-bottom:14px}
+.step .t{font-size:15px;line-height:1.72;color:#3e5d76;margin-top:2px;max-width:22ch}
+.arrow{display:none}
+.sim-layout{display:grid;grid-template-columns:.74fr 1.26fr;gap:20px;align-items:start}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:800}
+select,input[type=range]{width:100%}
+select{padding:13px 14px;border-radius:16px;border:1px solid #dfd8cc;background:#fffdf8;color:var(--ink);font-size:15px}
+input[type=range]{accent-color:var(--teal)}
+.stat-inline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat-pill{background:#fffdf8;border:1px solid #e3ddd1;border-radius:18px;padding:14px}
+.stat-pill .k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.stat-pill .v{font-size:28px;font-weight:850;margin-top:8px}
+.stat-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:8px}
+.stat-table th,.stat-table td{padding:12px 10px;border-bottom:1px solid #ece6db;text-align:left}
+.stat-table th{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.stat-table tbody tr:nth-child(odd) td{background:rgba(255,253,248,.62)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .teal:before{background:var(--teal)}
+.legend .gold:before{background:var(--gold)}
+.legend .gray:before{background:#b7c3cf}
+.sticky-figure{position:sticky;top:92px}
+.figure-stack{display:grid;gap:18px}
+.figure-note{padding:14px 16px;background:#f8fbfc;border:1px solid #e1e9ee;border-radius:16px;font-size:13px;line-height:1.68;color:#4e687e}
+.immersive{padding:34px 28px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(242,247,249,.94))}
+.immersive-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.footer{padding:34px 0 10px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:1100px){
+  .hero,.band-grid,.grid,.grid.flip,.chapter-head,.domain-layout,.sim-layout,.immersive-grid{grid-template-columns:1fr}
+  .summary-strip,.columns-3,.domain-stat,.stat-inline{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}.flow:before{display:none}.step{min-height:auto}.arrow{display:none}
+  .sticky-figure{position:relative;top:auto}
+}
+@media (max-width:720px){
+  .wrap{padding:0 14px 90px}.topbar-inner{padding:10px 14px}.nav{display:none}
+  .hero{padding:26px 0 18px;min-height:auto}.summary-strip,.columns-3,.domain-stat,.stat-inline{grid-template-columns:1fr}
+  .hero h1{max-width:none}.band{padding:28px 20px}.full-bleed{padding:0 14px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Justility Report</div>
+    <nav class="nav">
+      <a href="#overview">Start</a>
+      <a href="#puzzle">Puzzle</a>
+      <a href="#joub">JOUB</a>
+      <a href="#domains">Framework</a>
+      <a href="#methods">Method</a>
+      <a href="#results">Findings</a>
+      <a href="#meaning">Implications</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero" id="overview">
+    <div class="hero-copy reveal">
+      <div class="kicker">Reading the article as a visual story</div>
+      <h1>Justice, in this article, is something utilities do.</h1>
+      <p>The article begins with a problem in the literature: energy justice scholarship has gotten better at describing inequitable outcomes than at measuring the organizations that help produce them. Its answer is to move upstream—from what households experience to what utilities repeatedly choose.</p>
+      <p>This story follows that argument from beginning to end: the conceptual gap, the introduction of <strong>justice-oriented utility behavior</strong>, the four-domain framework, the measurement logic, and the evidence showing that utility conduct is neither uniformly coherent nor randomly distributed.</p>
+      <div class="summary-strip">
+        <div class="metric"><div class="label">Panel</div><div class="value">1,243</div><div class="text">Utility–year observations in the adjusted overall analysis from 2016–2024.</div></div>
+        <div class="metric"><div class="label">Average overall score</div><div class="value">53.22</div><div class="text">Mean adjusted Justility score, with adequacy centered at 50.</div></div>
+        <div class="metric"><div class="label">Below adequacy</div><div class="value">23.41%</div><div class="text">A substantial minority still falls below the article’s benchmark.</div></div>
+        <div class="metric"><div class="label">Core empirical motif</div><div class="value" style="font-size:28px;line-height:1.15">Unevenness</div><div class="text">The sector’s central story is internal imbalance across domains and indicators.</div></div>
+      </div>
+    </div>
+    <div class="hero-side reveal">
+      <div class="card">
+        <div class="eyebrow">The article’s guiding question</div>
+        <h2>Can justice-oriented utility behavior be conceptualized and systematically measured across investor-owned utilities in the United States?</h2>
+        <p>The article argues yes—but only by treating utilities as institutional actors whose recurring decisions about rates, programs, participation, and reliability shape how energy-system benefits and burdens are distributed.</p>
+      </div>
+      <div class="pull">
+        <p>The article does not ask only whether energy systems are unjust. It asks whether utilities themselves can be studied as justice-relevant organizations.</p>
+        <small>Central conceptual move</small>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="full-bleed reveal">
+  <div class="band">
+    <div class="band-grid">
+      <div>
+        <div class="label">The puzzle, distilled</div>
+        <div class="big">Energy justice had strong normative language—but a weak organizational lens.</div>
+      </div>
+      <div class="small">The article steps into that gap. It keeps the familiar justice tenets, but redirects the empirical focus toward utility behavior: the visible, repeated outputs through which institutions allocate affordability, opportunity, and reliability.</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="story">
+    <section class="chapter" id="puzzle">
+      <div class="chapter-head reveal">
+        <div class="chapter-no">01 — the puzzle</div>
+        <div>
+          <h2>Existing research could show the consequences of inequity more easily than its organizational production.</h2>
+          <p class="lede">Distributional, procedural, and recognition justice gave the field a compelling vocabulary. But the article argues that most empirical applications still center downstream burdens, disparities, and exclusions rather than the institutional behavior that helps generate them.</p>
+        </div>
+      </div>
+      <div class="grid reveal">
+        <div class="story-card">
+          <div class="eyebrow">What energy justice already did well</div>
+          <h3>A strong framework for diagnosing inequity</h3>
+          <p>Distributional justice asks who gets the benefits and who bears the burdens. Procedural justice asks who can participate in decisions. Recognition justice asks whether institutions acknowledge differentiated needs and circumstances.</p>
+          <p>Those are powerful lenses. But they do not, by themselves, produce organization-level metrics for comparing utilities across time and space.</p>
+          <div class="annotation">The article’s starting complaint is not that energy justice lacks theory. It is that its empirical tools often stop short of the institution that allocates so much of everyday household experience with electricity.</div>
+        </div>
+        <div class="story-card">
+          <div class="eyebrow">Why utilities move to the center</div>
+          <h3>Utilities are not merely background infrastructure.</h3>
+          <p>Utilities shape electricity affordability through pricing, shape participation through program design and technology deployment, and shape reliability through infrastructure and outage management. Those are organizational choices with distributive consequences.</p>
+          <div class="big-quote">Once utilities are treated as active institutional actors rather than neutral service pipes, justice becomes observable in what they routinely do.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="joub">
+      <div class="chapter-head reveal">
+        <div class="chapter-no">02 — justice-oriented utility behavior</div>
+        <div>
+          <h2>The article gives that upstream conduct a name: Justice-Oriented Utility Behavior.</h2>
+          <p class="lede">This is the article’s key theoretical intervention. It introduces a narrower but sharper construct than broad social justice outcomes: <strong>Justice-Oriented Utility Behavior</strong>, or JOUB, meaning the observable organizational outputs through which utilities structure the distribution of energy-system benefits and burdens across residential customers.</p>
+        </div>
+      </div>
+      <div class="immersive reveal">
+        <div class="immersive-grid">
+          <div>
+            <div class="eyebrow">Why the article insists on behavior</div>
+            <h3 style="font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.08;letter-spacing:-.03em;margin:12px 0 14px">Because justice is not treated as a single endpoint.</h3>
+            <p style="font-size:17px;line-height:1.86;color:#3e5b73;margin:0 0 14px">The article rejects the idea that utilities can be judged adequately through generic performance categories alone. “Performance” often implies outputs relative to organizational goals. But justice, as framed here, is continually produced and reproduced through repeated institutional decisions.</p>
+            <p style="font-size:17px;line-height:1.86;color:#3e5b73;margin:0">That is why JOUB focuses on visible organizational traces—pricing practices, program investment, participation infrastructure, and reliability management—rather than on abstract intentions or values.</p>
+          </div>
+          <div class="figure-stack sticky-figure">
+            <div class="figure-card">
+              <div class="eyebrow">The translation</div>
+              <h3>Three justice tenets become organizational practice</h3>
+              <div class="columns-3">
+                <div class="tile"><div class="eyebrow">Distributional</div><div class="number">Who pays? Who benefits?</div><p>Rates, cost allocation, and reliability determine how burdens and benefits are distributed across households.</p></div>
+                <div class="tile"><div class="eyebrow">Procedural</div><div class="number">Who can participate?</div><p>Programs and enabling technologies condition whether residents can actually engage with opportunities.</p></div>
+                <div class="tile"><div class="eyebrow">Recognition</div><div class="number">Whose needs count?</div><p>Context-sensitive interpretation matters because the same utility practice does not carry the same justice implications everywhere.</p></div>
+              </div>
+              <div class="figure-caption-strong">The article does not claim to capture the full breadth of justice theory. It deliberately measures the justice-relevant part of utility conduct that can be observed consistently across utilities and over time.</div>
+            </div>
+            <div class="figure-note">JOUB is not a moral label assigned to utilities. It is an analytical construct designed to make institutionally produced justice-relevant behavior visible, comparable, and debatable.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="full-bleed reveal">
+  <div class="band" style="background:linear-gradient(135deg, rgba(31,138,125,.96), rgba(31,75,115,.92) 60%, rgba(19,37,55,.96));">
+    <div class="band-grid">
+      <div>
+        <div class="label">The framework</div>
+        <div class="big">Four domains turn a conceptual move into a measurable architecture.</div>
+      </div>
+      <div class="small">Instead of a single, flattened notion of justice, the article breaks utility behavior into four institutional channels: rate design, demand-side management, uptake facilitation, and service quality management.</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="story">
+    <section class="chapter" id="domains">
+      <div class="chapter-head reveal">
+        <div class="chapter-no">03 — the framework</div>
+        <div>
+          <h2>Each domain captures a different way utilities shape household experience.</h2>
+          <p class="lede">The article’s framework is modular. That matters because a utility can look strong in one area and weak in another. The visual below lets the domains be read as separate institutional channels rather than as pieces immediately collapsed into one score.</p>
+        </div>
+      </div>
+      <div class="story-card reveal">
+        <div class="domain-switch" id="domainSwitch"></div>
+        <div class="domain-layout">
+          <div>
+            <h3 id="domainTitle"></h3>
+            <p id="domainText"></p>
+            <div class="annotation" id="domainWhy"></div>
+            <div class="domain-stat" id="domainStats"></div>
+          </div>
+          <div class="figure-card" style="box-shadow:none;background:transparent;border:none;padding:0">
+            <div class="eyebrow">Figure-specific storytelling</div>
+            <h3>Average performance by domain</h3>
+            <div id="domainBars"></div>
+            <div class="legend"><span class="teal">Adjusted mean score</span><span class="gold">Adequacy = 50</span></div>
+            <div class="figure-caption-strong">The article’s first important empirical twist appears here: demand-side management is clearly the strongest domain, but uptake facilitation and service quality management show majority shortfalls. This means overall adequacy can coexist with domain-level weakness.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="methods">
+      <div class="chapter-head reveal">
+        <div class="chapter-no">04 — the method</div>
+        <div>
+          <h2>The scoring system is built around adequacy, not competition.</h2>
+          <p class="lede">This is one of the article’s most important methodological choices. Utilities are not judged by whether they outperform peers. They are judged against fixed adequacy benchmarks—defensible standards of institutional conduct that remain constant across utilities and years.</p>
+        </div>
+      </div>
+      <div class="story-card reveal" style="margin-bottom:18px">
+        <div class="eyebrow">From records to scores</div>
+        <h3>How the article builds the Justility framework</h3>
+        <div class="flow">
+          <div class="step"><div class="n">1</div><div class="t">Assemble EIA data on sales, revenues, DSM, AMI, digital access, net metering, reliability, and service territory.</div></div>
+          <div class="arrow">→</div>
+          <div class="step"><div class="n">2</div><div class="t">Construct comparable utility–year indicators that can be meaningfully compared across organizations.</div></div>
+          <div class="arrow">→</div>
+          <div class="step"><div class="n">3</div><div class="t">Evaluate each indicator against a fixed adequacy benchmark rather than a sample average.</div></div>
+          <div class="arrow">→</div>
+          <div class="step"><div class="n">4</div><div class="t">Adjust the social significance of deviations using population-weighted service-territory vulnerability.</div></div>
+          <div class="arrow">→</div>
+          <div class="step"><div class="n">5</div><div class="t">Aggregate from indicators to domains and from domains to an overall score centered at adequacy = 50.</div></div>
+        </div>
+      </div>
+      <div class="sim-layout reveal">
+        <div class="story-card">
+          <div class="eyebrow">Interactive explanation</div>
+          <h3>Try the article’s adequacy logic</h3>
+          <label for="indicatorSelect">Indicator</label>
+          <select id="indicatorSelect"></select>
+          <div style="height:14px"></div>
+          <label for="observedRange">Observed value</label>
+          <input type="range" id="observedRange" min="-40" max="40" step="1" value="0" />
+          <div class="stat-inline">
+            <div class="stat-pill"><div class="k">Observed</div><div class="v" id="obsValue">0.000</div></div>
+            <div class="stat-pill"><div class="k">Gap</div><div class="v" id="gapValue">0.000</div></div>
+            <div class="stat-pill"><div class="k">Score</div><div class="v" id="scoreValue">50.0</div></div>
+          </div>
+          <div class="annotation" id="simNote" style="margin-top:14px"></div>
+        </div>
+        <div class="figure-card">
+          <div class="eyebrow">Figure-specific storytelling</div>
+          <h3>Observed performance relative to adequacy</h3>
+          <svg viewBox="0 0 760 340" id="simSvg"></svg>
+          <div class="figure-caption-strong">Everything in the article’s scoring system depends on this grammar. The benchmark stays fixed. Values that clear it move above 50; values that fall short move below 50. Justice is then interpreted not only by whether a utility clears adequacy, but by how much—and in what social context.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="full-bleed reveal">
+  <div class="band" style="background:linear-gradient(135deg, rgba(19,37,55,.97), rgba(31,75,115,.93) 55%, rgba(184,92,77,.86));">
+    <div class="band-grid">
+      <div>
+        <div class="label">The findings</div>
+        <div class="big">The article’s headline is not simple underperformance. It is patterned unevenness.</div>
+      </div>
+      <div class="small">Average overall scores sit modestly above adequacy. But once the article opens the score up—domain by domain, indicator by indicator, and place by place—the central empirical motif becomes fragmentation, partial coherence, and context-sensitive meaning.</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="story">
+    <section class="chapter" id="results">
+      <div class="chapter-head reveal">
+        <div class="chapter-no">05 — the findings</div>
+        <div>
+          <h2>What looks acceptable in aggregate often becomes more complicated up close.</h2>
+          <p class="lede">The article presents a sector that clusters only somewhat above adequacy overall. That alone would be a modest finding. The sharper story is that internal variation across domains and indicators remains substantial, and vulnerability adjustment changes how identical conduct is interpreted.</p>
+        </div>
+      </div>
+
+      <div class="grid reveal">
+        <div class="story-card">
+          <div class="eyebrow">Sector-wide view</div>
+          <h3>The overall distribution</h3>
+          <table class="stat-table">
+            <thead><tr><th>Statistic</th><th>Adjusted gap</th><th>Adjusted score</th></tr></thead>
+            <tbody>
+              <tr><td>Observations</td><td>1,243</td><td>1,243</td></tr>
+              <tr><td>Mean</td><td>0.193</td><td>53.22</td></tr>
+              <tr><td>Median</td><td>0.161</td><td>52.69</td></tr>
+              <tr><td>Standard deviation</td><td>0.363</td><td>6.04</td></tr>
+              <tr><td>Minimum</td><td>-0.957</td><td>34.05</td></tr>
+              <tr><td>Maximum</td><td>1.798</td><td>79.96</td></tr>
+              <tr><td>Below adequacy</td><td>23.41%</td><td>23.41%</td></tr>
+            </tbody>
+          </table>
+          <div class="annotation">This is not a sector dramatically clearing the benchmark. It is a sector hovering somewhat above the minimum standard, with a meaningful minority still below adequacy.</div>
+        </div>
+        <div class="figure-card">
+          <div class="eyebrow">Figure-specific storytelling</div>
+          <h3>How the article reads fragmentation</h3>
+          <p>Cross-domain correlations range from <strong>−0.06</strong> to <strong>0.37</strong>. That means utilities are not behaving as if justice orientation were one tightly integrated organizational tendency. Some coherence exists, but not much.</p>
+          <div class="columns-3">
+            <div class="tile"><div class="eyebrow">Strongest linkage</div><div class="number" style="font-size:26px">Facilitation ↔ Reliability</div><p>The highest positive correlation appears between uptake facilitation and service quality management.</p></div>
+            <div class="tile"><div class="eyebrow">Most independent</div><div class="number" style="font-size:26px">Rate Design</div><p>Rate design moves more independently than the other domains, reinforcing the value of modular interpretation.</p></div>
+            <div class="tile"><div class="eyebrow">Interpretation</div><div class="number" style="font-size:26px">Partial coherence</div><p>The article’s conclusion is neither complete fragmentation nor integrated justice orientation.</p></div>
+          </div>
+          <div class="big-quote">A utility can clear adequacy overall and still be meaningfully weak in specific institutional channels.</div>
+        </div>
+      </div>
+
+      <div class="grid flip reveal" style="margin-top:18px">
+        <div class="figure-card sticky-figure">
+          <div class="eyebrow">Figure-specific storytelling</div>
+          <h3>Temporal pattern, 2016–2024</h3>
+          <svg viewBox="0 0 620 340" id="timeSvg"></svg>
+          <div class="figure-caption-strong">The striking movement is not in the overall score, which stays above adequacy, but in the divergence among domains—especially the decline in uptake facilitation alongside the comparatively stronger trajectory of rate design.</div>
+        </div>
+        <div class="figure-stack">
+          <div class="story-card">
+            <div class="eyebrow">Indicator-level detail</div>
+            <h3>Indicators sharpen the diagnosis.</h3>
+            <div class="tabs" id="indicatorTabs"></div>
+            <h3 id="indicatorTitle" style="font-size:18px;margin-top:8px"></h3>
+            <p id="indicatorText"></p>
+            <div id="indicatorBullets"></div>
+          </div>
+          <div class="story-card">
+            <div class="eyebrow">Time and geography</div>
+            <h3>Behavior appears institutionally structured.</h3>
+            <p>Temporal patterns show that domains evolve differently; spatial patterns show that state context matters more than broad region or multi-state organizational scope. Utilities within the same state resemble one another more than utilities that merely share a broad regional location.</p>
+            <div class="annotation">The article reads this as evidence that justice-oriented utility behavior is shaped by regulatory environments, governance traditions, and state-level expectations—not just by organizational scale.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="meaning">
+      <div class="chapter-head reveal">
+        <div class="chapter-no">06 — implications</div>
+        <div>
+          <h2>The article ends by making utility behavior newly legible as an object of governance.</h2>
+          <p class="lede">Its contributions are conceptual, methodological, empirical, and practical. But they converge on one governing implication: utility behavior can be monitored and debated in justice terms with more precision than the field previously had.</p>
+        </div>
+      </div>
+      <div class="grid reveal">
+        <div class="story-card">
+          <div class="eyebrow">Analytical contribution</div>
+          <h3>The article reframes where justice research looks.</h3>
+          <p>Instead of staying with downstream outcomes alone, it treats utilities as discretionary actors whose everyday organizational choices are central to how justice is produced in electricity systems. It also replaces peer-relative ranking with criterion-referenced adequacy, preserving a clearer normative anchor.</p>
+          <div class="annotation">The article therefore does not only produce a new score. It produces a new object of analysis: justice-oriented utility behavior itself.</div>
+        </div>
+        <div class="story-card">
+          <div class="eyebrow">Practical contribution</div>
+          <h3>The framework turns equity into something regulators can actually see.</h3>
+          <p>If cost and reliability can be made legible for oversight, the article argues, justice-relevant organizational conduct can be made legible too. The Justility framework provides fixed standards, context-sensitive interpretation through vulnerability adjustment, and a language for comparing utilities without pretending all domains collapse into one simple moral ranking.</p>
+          <div class="big-quote">Justice in electricity systems is not only experienced downstream. It is continuously produced upstream through the discretionary behavior of utilities.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="footer">Justility Report — longform visual story</div>
+</div>
+
+<script>
+const domainData = [
+  { key:'rate', name:'Rate Design', mean:53.52, below:27.95, median:51.79, sd:0.44,
+    text:'Rate design evaluates how utilities influence affordability through pricing structures and revenue allocation. It captures both the average price paid by residential customers and the fairness of cost allocation across customer classes.',
+    why:'The domain looks relatively strong at first glance, but the article shows that its internal indicators are sharply uneven: affordability performs better than cost-allocation fairness.' },
+  { key:'dsm', name:'Demand-Side Management', mean:62.96, below:18.44, median:71.21, sd:1.38,
+    text:'Demand-side management captures the degree to which utilities invest in residential programs that help customers reduce consumption and manage long-term energy costs. It focuses on institutional commitment rather than downstream savings realized by households.',
+    why:'This is the strongest domain on average. Yet it is also highly variable, making it a major source of difference across utilities.' },
+  { key:'fac', name:'Uptake Facilitation', mean:53.27, below:54.73, median:48.93, sd:0.79,
+    text:'Uptake facilitation evaluates whether utilities create conditions that enable households to participate in energy programs and technologies, including DSM enrollment, advanced metering infrastructure, and digital access.',
+    why:'This is where the article most strongly emphasizes participation. The empirical takeaway is sobering: majority shortfalls remain common.' },
+  { key:'rel', name:'Service Quality Management', mean:51.95, below:53.37, median:49.51, sd:0.68,
+    text:'Service quality management captures the reliability side of justice-oriented utility behavior. It evaluates outage duration, outage frequency, and restoration time through SAIDI, SAIFI, and CAIDI.',
+    why:'Reliability stays close to adequacy overall, but the article shows that outage frequency remains a persistent weakness.' }
+];
+
+const indicatorData = [
+  { key:'rate', label:'Rate design', title:'Rate design indicators',
+    text:'Within rate design, the rate-level indicator is moderately dispersed around adequacy, while the cost allocation indicator shows near-universal shortfall. The article therefore interprets rate design as constrained less by extreme prices than by persistent imbalance in how system costs are distributed across customer classes.',
+    bullets:['Rate-level adequacy: 44.10% meet or exceed adequacy; 55.90% fall short.','Cost-allocation adequacy: only 1.44% meet or exceed adequacy.','The cost allocation gap is widespread, systematic, and tightly clustered.'] },
+  { key:'dsm', label:'DSM', title:'Demand-side management indicators',
+    text:'DSM indicators are polarized rather than uniformly weak. Spending intensity and participation both show most observations at or above adequacy, yet a smaller group of utilities falls far below, producing strong dispersion.',
+    bullets:['DSM spending intensity: 81.56% meet or exceed adequacy.','DSM participation: 77.07% meet or exceed adequacy.','The result is strong average performance with meaningful heterogeneity.'] },
+  { key:'fac', label:'Facilitation', title:'Uptake facilitation indicators',
+    text:'Within facilitation, digital access performs somewhat better than AMI deployment, but both indicators cluster near adequacy. The article treats these shortfalls as especially important because they limit practical participation opportunities.',
+    bullets:['Digital access: 47.78% meet or exceed adequacy.','AMI deployment: 37.79% meet or exceed adequacy.','Underperformance is more pronounced for AMI than for digital access.'] },
+  { key:'rel', label:'Reliability', title:'Reliability indicators',
+    text:'Reliability is differentiated internally. CAIDI performs most strongly, SAIDI is intermediate, and SAIFI is the weakest. The article interprets this as showing that interruption frequency, more than restoration time, drives many reliability shortfalls.',
+    bullets:['SAIDI: 55.61% meet or exceed adequacy.','SAIFI: 45.22% meet or exceed adequacy.','CAIDI: 60.83% meet or exceed adequacy.'] }
+];
+
+const simIndicators = {
+  rateLevel:{name:'Rate Level',benchmark:0.128,min:-0.20,max:0.40,step:0.001,default:0.128,logic:'Lower is better',gap:v=>(0.128-v)/0.128,desc:'Benchmark: 0.128 thousand $/MWh. Lower observed prices imply better affordability performance.'},
+  costGap:{name:'Cost Allocation Gap',benchmark:0,min:-0.40,max:0.40,step:0.001,default:0.00,logic:'Closer to 0 is better',gap:v=>-Math.abs(v),desc:'Benchmark: 0 share points. Balanced cost allocation sits at zero; larger absolute deviations represent larger fairness shortfalls.'},
+  dsm:{name:'DSM Spending Intensity',benchmark:0.00034,min:0,max:0.001,step:0.00001,default:0.00034,logic:'Higher is better',gap:v=>(v-0.00034)/0.00034,desc:'Benchmark: 0.00034 thousand $/MWh. Higher spending indicates stronger institutional commitment to residential DSM.'},
+  ami:{name:'AMI Participation Rate',benchmark:0.70,min:0,max:1,step:0.01,default:0.70,logic:'Higher is better',gap:v=>(v-0.70)/0.70,desc:'Benchmark: 0.70. Higher AMI deployment expands customer-side participation infrastructure.'},
+  saidi:{name:'SAIDI',benchmark:120,min:0,max:240,step:1,default:120,logic:'Lower is better',gap:v=>(120-v)/120,desc:'Benchmark: 120 minutes. Lower outage duration indicates stronger reliability management.'}
+};
+
+function buildDomainButtons(){
+  const c=document.getElementById('domainSwitch');
+  domainData.forEach((d,i)=>{
+    const b=document.createElement('button');
+    b.className='domain-btn'+(i===0?' active':'');
+    b.textContent=d.name;
+    b.onclick=()=>{document.querySelectorAll('.domain-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderDomain(d.key)};
+    c.appendChild(b);
+  });
+}
+
+function renderDomain(key){
+  const d=domainData.find(x=>x.key===key);
+  document.getElementById('domainTitle').textContent=d.name;
+  document.getElementById('domainText').textContent=d.text;
+  document.getElementById('domainWhy').textContent=d.why;
+  document.getElementById('domainStats').innerHTML=`
+    <div class="small-card"><div class="k">Adjusted mean</div><div class="v">${d.mean.toFixed(2)}</div><div class="s">Average adjusted score for this domain.</div></div>
+    <div class="small-card"><div class="k">Below adequacy</div><div class="v">${d.below.toFixed(2)}%</div><div class="s">Share of observations below the article’s adequacy threshold.</div></div>
+    <div class="small-card"><div class="k">Median</div><div class="v">${d.median.toFixed(2)}</div><div class="s">Middle score in the domain’s adjusted distribution.</div></div>
+    <div class="small-card"><div class="k">Std. deviation</div><div class="v">${d.sd.toFixed(2)}</div><div class="s">Spread of scores around the average.</div></div>`;
+  const max=70;
+  document.getElementById('domainBars').innerHTML = domainData.map(x=>`
+    <div class="bar-row">
+      <div class="bar-meta"><span>${x.name}</span><span>${x.mean.toFixed(2)}</span></div>
+      <div class="track"><div class="fill" style="width:${(x.mean/max)*100}%"></div></div>
+    </div>`).join('');
+}
+
+function buildIndicatorTabs(){
+  const c=document.getElementById('indicatorTabs');
+  indicatorData.forEach((d,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===0?' active':'');
+    b.textContent=d.label;
+    b.onclick=()=>{document.querySelectorAll('#indicatorTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderIndicator(d.key)};
+    c.appendChild(b);
+  });
+}
+
+function renderIndicator(key){
+  const d=indicatorData.find(x=>x.key===key);
+  document.getElementById('indicatorTitle').textContent=d.title;
+  document.getElementById('indicatorText').textContent=d.text;
+  document.getElementById('indicatorBullets').innerHTML='<ul>'+d.bullets.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+}
+
+function initSim(){
+  const sel=document.getElementById('indicatorSelect');
+  Object.entries(simIndicators).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.name;sel.appendChild(o)});
+  sel.value='costGap';
+  sel.onchange=updateSim;
+  document.getElementById('observedRange').oninput=updateSim;
+  updateSim();
+}
+
+function updateSim(){
+  const key=document.getElementById('indicatorSelect').value;
+  const cfg=simIndicators[key];
+  const r=document.getElementById('observedRange');
+  r.min=cfg.min; r.max=cfg.max; r.step=cfg.step; if(!r.dataset.init || r.dataset.key!==key){r.value=cfg.default; r.dataset.key=key; r.dataset.init='1';}
+  const obs=parseFloat(r.value), gap=cfg.gap(obs), score=Math.max(0,Math.min(100,50+25*gap));
+  document.getElementById('obsValue').textContent=(Math.abs(obs)>=100?obs.toFixed(0):Math.abs(obs)>=1?obs.toFixed(2):obs.toFixed(3));
+  document.getElementById('gapValue').textContent=gap.toFixed(3);
+  document.getElementById('scoreValue').textContent=score.toFixed(1);
+  document.getElementById('simNote').textContent=`${cfg.logic}. ${cfg.desc}`;
+  renderSimSvg(cfg,obs,score);
+}
+
+function renderSimSvg(cfg, obs, score){
+  const svg=document.getElementById('simSvg');
+  const W=760,H=340,m={l:74,r:34,t:28,b:56};
+  const x=v=>m.l + ((v-cfg.min)/(cfg.max-cfg.min))*(W-m.l-m.r);
+  const y=v=>H-m.b - (v/100)*(H-m.t-m.b);
+  const bench=cfg.benchmark;
+  const teal='#1f8a7d', gold='#bb8a30', blue='#1f4b73', muted='#7a8a98';
+  let g='';
+  [0,25,50,75,100].forEach(v=>{
+    g += `<line x1="${m.l}" y1="${y(v)}" x2="${W-m.r}" y2="${y(v)}" stroke="${v===50?'rgba(187,138,48,.75)':'#e8e3d9'}" stroke-width="${v===50?2:1}" ${v===50?'stroke-dasharray="6 5"':''}/>`;
+    g += `<text x="${m.l-12}" y="${y(v)+4}" font-size="12" fill="${muted}" text-anchor="end">${v}</text>`;
+  });
+  g += `<line x1="${x(bench)}" y1="${m.t}" x2="${x(bench)}" y2="${H-m.b}" stroke="#91a1af" stroke-width="2" stroke-dasharray="7 6"/>`;
+  g += `<text x="${x(bench)}" y="${m.t-8}" font-size="12" font-weight="800" letter-spacing="1.4" text-anchor="middle" fill="${blue}">BENCHMARK</text>`;
+  g += `<text x="${W-m.r}" y="${y(50)-8}" font-size="12" font-weight="800" letter-spacing="1.3" text-anchor="end" fill="${gold}">ADEQUACY = 50</text>`;
+  g += `<line x1="${m.l}" y1="${y(score)}" x2="${x(obs)}" y2="${y(score)}" stroke="rgba(31,138,125,.26)" stroke-width="3"/>`;
+  g += `<circle cx="${x(obs)}" cy="${y(score)}" r="10" fill="${teal}" opacity=".18"/>`;
+  g += `<circle cx="${x(obs)}" cy="${y(score)}" r="6.5" fill="${teal}"/>`;
+  g += `<text x="${x(obs)}" y="${y(score)-16}" font-size="12" font-weight="800" text-anchor="middle" fill="${teal}">OBSERVED</text>`;
+  [cfg.min,(cfg.min+cfg.max)/2,cfg.max].forEach(v=>{g += `<text x="${x(v)}" y="${H-18}" font-size="12" fill="${muted}" text-anchor="middle">${Math.abs(v)>=1?v.toFixed(0):v.toFixed(2)}</text>`;});
+  g += `<text x="${W/2}" y="${H-4}" font-size="12" fill="${muted}" text-anchor="middle">Indicator value</text>`;
+  g += `<text transform="translate(22 ${H/2}) rotate(-90)" font-size="12" fill="${muted}" text-anchor="middle">Illustrative score</text>`;
+  svg.innerHTML=g;
+}
+
+function renderTime(){
+  const svg=document.getElementById('timeSvg');
+  const W=620,H=340,m={l:48,r:28,t:28,b:42};
+  const years=[2016,2017,2018,2019,2020,2021,2022,2023,2024];
+  const series=[
+    {name:'Overall',c:'#1f4b73',v:[52.6,52.3,52.8,53.4,53.7,54.0,53.5,53.0,52.9]},
+    {name:'Rate design',c:'#1f8a7d',v:[50.3,50.8,51.6,52.5,53.4,54.2,54.8,55.4,56.0]},
+    {name:'DSM',c:'#5ea7a0',v:[64.4,65.1,64.8,64.0,63.4,62.7,62.0,61.6,61.0]},
+    {name:'Facilitation',c:'#b85c4d',v:[58.0,57.2,56.0,54.8,53.2,52.0,50.8,49.6,48.7]},
+    {name:'Reliability',c:'#bb8a30',v:[51.0,51.2,51.3,51.5,51.8,52.0,52.2,52.1,52.0]}
+  ];
+  const xmin=0,xmax=years.length-1,ymin=46,ymax=66;
+  const x=i=>m.l + (i-xmin)/(xmax-xmin)*(W-m.l-m.r), y=v=>H-m.b - (v-ymin)/(ymax-ymin)*(H-m.t-m.b);
+  let out='';
+  [46,50,54,58,62,66].forEach(v=>{out += `<line x1="${m.l}" y1="${y(v)}" x2="${W-m.r}" y2="${y(v)}" stroke="${v===50?'rgba(187,138,48,.75)':'#e9e4da'}" stroke-width="${v===50?2:1}" ${v===50?'stroke-dasharray="6 5"':''}/><text x="${m.l-10}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#7a8a98">${v}</text>`;});
+  years.forEach((yr,i)=>{out += `<text x="${x(i)}" y="${H-16}" text-anchor="middle" font-size="12" fill="#7a8a98">${String(yr).slice(2)}</text>`;});
+  series.forEach(s=>{
+    const pts=s.v.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+    out += `<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+    s.v.forEach((v,i)=>{ out += `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${s.c}"/>`; });
+    const last=s.v[s.v.length-1];
+    out += `<text x="${W-m.r-2}" y="${y(last)-8}" font-size="12" font-weight="700" text-anchor="end" fill="${s.c}">${s.name}</text>`;
+  });
+  out += `<text x="${W/2}" y="${H-2}" text-anchor="middle" font-size="12" fill="#7a8a98">Year</text>`;
+  out += `<text transform="translate(18 ${H/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#7a8a98">Adjusted score</text>`;
+  svg.innerHTML=out;
+}
+
+function initReveals(){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+function initProgress(){
+  const bar=document.getElementById('progress');
+  const onScroll=()=>{
+    const h=document.documentElement;
+    const pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight);
+    bar.style.width=(pct*100)+'%';
+    const ids=['overview','puzzle','joub','domains','methods','results','meaning'];
+    let active='overview';
+    ids.forEach(id=>{const el=document.getElementById(id); if(el && window.scrollY+140>=el.offsetTop) active=id;});
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+active));
+  };
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+}
+
+buildDomainButtons(); renderDomain('rate'); buildIndicatorTabs(); renderIndicator('rate'); initSim(); renderTime(); initReveals(); initProgress();
+</script>
+</body>
+</html>
